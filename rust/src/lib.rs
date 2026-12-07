@@ -100,7 +100,7 @@ mod tests {
             submission.set_max_attempts(4);
 
             let mut circuit = submission.reborrow().init_circuit();
-            circuit.set_ir_version("1.0");
+            circuit.set_qci_version("0.3.0");
             circuit.set_num_qubits(2);
             circuit.set_num_clbits(1);
             circuit.init_operations(0);
@@ -134,7 +134,7 @@ mod tests {
         assert_eq!(submission.get_max_attempts(), 4);
 
         let circuit = submission.get_circuit().unwrap();
-        assert_eq!(circuit.get_ir_version().unwrap(), "1.0");
+        assert_eq!(circuit.get_qci_version().unwrap(), "1.0");
         assert_eq!(circuit.get_num_qubits(), 2);
         assert_eq!(circuit.get_num_clbits(), 1);
         assert_eq!(circuit.get_operations().unwrap().len(), 0);
