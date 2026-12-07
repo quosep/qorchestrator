@@ -92,7 +92,7 @@ beam_submission = :ecapnp.init(:submit, :"JobSubmission", beam_submit)
 :ok = :ecapnp.set(:maxAttempts, 4, beam_submission)
 
 beam_circuit = :ecapnp.init(:circuit, :"Circuit", beam_submission)
-:ok = :ecapnp.set(:qciVersion, "1.0", beam_circuit)
+:ok = :ecapnp.set(:qciVersion, "0.3.0", beam_circuit)
 :ok = :ecapnp.set(:numQubits, 2, beam_circuit)
 :ok = :ecapnp.set(:numClbits, 1, beam_circuit)
 _ = :ecapnp.set(:operations, 0, beam_circuit)
