@@ -149,7 +149,7 @@ fn read_submit_request(path: &str) -> Result<(), Box<dyn Error>> {
         return Err("unexpected submit metadata".into());
     }
     let circuit = submission.get_circuit()?;
-    if circuit.get_ir_version()? != "1.0"
+    if circuit.get_qci_version()? != "0.3.0"
         || circuit.get_num_qubits() != 2
         || circuit.get_num_clbits() != 1
         || !circuit.get_operations()?.is_empty()
