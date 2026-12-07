@@ -6,7 +6,7 @@ fn write_request(path: &str) -> Result<(), Box<dyn Error>> {
     let mut message = capnp::message::Builder::new_default();
     {
         let mut request = message.init_root::<job_capnp::job_request::Builder>();
-        request.set_protocol_version(1);
+        request.set_qorchestrator_version(1);
         request.set_request_id(0x1020_3040_5060_7080);
         request
             .reborrow()
@@ -24,7 +24,7 @@ fn write_statevector_reply(path: &str) -> Result<(), Box<dyn Error>> {
     let mut message = capnp::message::Builder::new_default();
     {
         let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-        reply.set_protocol_version(1);
+        reply.set_qorchestrator_version(1);
         reply.set_request_id(0x1122_3344_5566_7788);
 
         let mut result = reply.reborrow().init_result();
@@ -57,7 +57,7 @@ fn read_request(path: &str) -> Result<(), Box<dyn Error>> {
     )?;
     let request = reader.get_root::<job_capnp::job_request::Reader>()?;
 
-    if request.get_protocol_version() != 1 {
+    if request.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
 
@@ -88,7 +88,7 @@ fn read_statevector_reply(path: &str) -> Result<(), Box<dyn Error>> {
     )?;
     let reply = reader.get_root::<job_capnp::job_reply::Reader>()?;
 
-    if reply.get_protocol_version() != 1 {
+    if reply.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
 
@@ -135,7 +135,7 @@ fn read_submit_request(path: &str) -> Result<(), Box<dyn Error>> {
         capnp::message::ReaderOptions::new(),
     )?;
     let request = reader.get_root::<job_capnp::job_request::Reader>()?;
-    if request.get_protocol_version() != 1 {
+    if request.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
     let submission = match request.which()? {
@@ -180,7 +180,7 @@ fn read_control_request(path: &str, expect_cancel: bool) -> Result<(), Box<dyn E
         capnp::message::ReaderOptions::new(),
     )?;
     let request = reader.get_root::<job_capnp::job_request::Reader>()?;
-    if request.get_protocol_version() != 1 {
+    if request.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
     let (control, expected_id) = if expect_cancel {
@@ -209,7 +209,7 @@ fn read_reply_control(path: &str, variant: &str) -> Result<(), Box<dyn Error>> {
         capnp::message::ReaderOptions::new(),
     )?;
     let reply = reader.get_root::<job_capnp::job_reply::Reader>()?;
-    if reply.get_protocol_version() != 1 {
+    if reply.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
     match (variant, reply.which()?) {
@@ -263,7 +263,7 @@ fn read_result_payload(path: &str, variant: &str) -> Result<(), Box<dyn Error>> 
         capnp::message::ReaderOptions::new(),
     )?;
     let reply = reader.get_root::<job_capnp::job_reply::Reader>()?;
-    if reply.get_protocol_version() != 1 {
+    if reply.get_qorchestrator_version() != 1 {
         return Err("unexpected protocol version".into());
     }
     let result = match reply.which()? {
