@@ -134,7 +134,7 @@ mod tests {
         assert_eq!(submission.get_max_attempts(), 4);
 
         let circuit = submission.get_circuit().unwrap();
-        assert_eq!(circuit.get_qci_version().unwrap(), "1.0");
+        assert_eq!(circuit.get_qci_version().unwrap(), "0.3.0");
         assert_eq!(circuit.get_num_qubits(), 2);
         assert_eq!(circuit.get_num_clbits(), 1);
         assert_eq!(circuit.get_operations().unwrap().len(), 0);
