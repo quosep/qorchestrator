@@ -2,11 +2,11 @@
 
 using QCI = import "/qci.capnp";
 
-# QOrchestrator job-control protocol v1.
+# QOrchestrator job-control protocol governed by component SemVer.
 # Circuit semantics are imported from the canonical QCI schema.
 
 struct JobRequest {
-  protocolVersion @0 :UInt16;
+  qorchestratorVersion @0 :Text;
   # Transport-level correlation ID; independent of durable jobId.
   requestId @5 :UInt64;
 
@@ -60,7 +60,7 @@ struct JobControl {
 }
 
 struct JobReply {
-  protocolVersion @0 :UInt16;
+  qorchestratorVersion @0 :Text;
   # Echoes JobRequest.requestId for multiplexed Port calls.
   requestId @6 :UInt64;
 
@@ -184,7 +184,7 @@ struct ExternalResultPayload {
   byteLength @1 :UInt64;
   # SHA-256 digest of the exact artifact bytes; must contain 32 bytes.
   sha256 @2 :Data;
-  # Explicit, versioned codec identifier. No codec is standardized by protocol v1.
+  # Explicit, versioned codec identifier. No codec is standardized by QOrchestrator 0.3.0.
   codecId @3 :Text;
 }
 
