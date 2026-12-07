@@ -23,7 +23,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut request = message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             request
                 .reborrow()
                 .init_query_result()
@@ -39,7 +39,7 @@ mod tests {
         .unwrap();
         let request = reader.get_root::<job_capnp::job_request::Reader>().unwrap();
 
-        assert_eq!(request.get_protocol_version(), 1);
+        assert_eq!(request.get_qorchestrator_version(), 1);
         let control = match request.which().unwrap() {
             job_capnp::job_request::Which::QueryResult(control) => control.unwrap(),
             _ => panic!("expected queryResult request"),
@@ -54,7 +54,7 @@ mod tests {
             let mut message = capnp::message::Builder::new_default();
             {
                 let mut request = message.init_root::<job_capnp::job_request::Builder>();
-                request.set_protocol_version(1);
+                request.set_qorchestrator_version(1);
                 if expected_cancel {
                     request
                         .reborrow()
@@ -76,7 +76,7 @@ mod tests {
             )
             .unwrap();
             let request = reader.get_root::<job_capnp::job_request::Reader>().unwrap();
-            assert_eq!(request.get_protocol_version(), 1);
+            assert_eq!(request.get_qorchestrator_version(), 1);
 
             let control = match (expected_cancel, request.which().unwrap()) {
                 (true, job_capnp::job_request::Which::Cancel(value)) => value.unwrap(),
@@ -93,7 +93,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut request = message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             let mut submission = request.reborrow().init_submit();
             submission.set_job_id("job-submit");
             submission.set_submitted_at_unix_ms(1_800_000_000_000);
@@ -123,7 +123,7 @@ mod tests {
         )
         .unwrap();
         let request = reader.get_root::<job_capnp::job_request::Reader>().unwrap();
-        assert_eq!(request.get_protocol_version(), 1);
+        assert_eq!(request.get_qorchestrator_version(), 1);
 
         let submission = match request.which().unwrap() {
             job_capnp::job_request::Which::Submit(value) => value.unwrap(),
@@ -156,7 +156,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
 
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-statevector");
@@ -207,7 +207,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-trajectory");
             result.set_backend_id("cpu.trajectory");
@@ -263,7 +263,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-stabilizer");
             let mut stabilizer = result.reborrow().init_payload().init_stabilizer();
@@ -308,7 +308,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-shots");
 
@@ -366,7 +366,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-external");
             let mut external = result.reborrow().init_payload().init_external();
@@ -404,7 +404,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut reply = message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             let mut result = reply.reborrow().init_result();
             result.set_job_id("job-detailed-shots");
 
@@ -458,7 +458,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut request = message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             request
                 .reborrow()
                 .init_query_result()
@@ -480,7 +480,7 @@ mod tests {
         )
         .unwrap();
         let request = reader.get_root::<job_capnp::job_request::Reader>().unwrap();
-        assert_eq!(request.get_protocol_version(), 1);
+        assert_eq!(request.get_qorchestrator_version(), 1);
         let control = match request.which().unwrap() {
             job_capnp::job_request::Which::QueryResult(control) => control.unwrap(),
             _ => panic!("expected queryResult request"),
@@ -493,7 +493,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut request = message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             request
                 .reborrow()
                 .init_query_result()
@@ -518,7 +518,7 @@ mod tests {
         let mut message = capnp::message::Builder::new_default();
         {
             let mut request = message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             request
                 .reborrow()
                 .init_query_result()
@@ -544,7 +544,7 @@ mod tests {
         let mut request_message = capnp::message::Builder::new_default();
         {
             let mut request = request_message.init_root::<job_capnp::job_request::Builder>();
-            request.set_protocol_version(1);
+            request.set_qorchestrator_version(1);
             request.set_request_id(0x1020_3040_5060_7080);
             request
                 .reborrow()
@@ -572,7 +572,7 @@ mod tests {
         let mut reply_message = capnp::message::Builder::new_default();
         {
             let mut reply = reply_message.init_root::<job_capnp::job_reply::Builder>();
-            reply.set_protocol_version(1);
+            reply.set_qorchestrator_version(1);
             reply.set_request_id(0x1020_3040_5060_7080);
             let mut accepted = reply.reborrow().init_accepted();
             accepted.set_job_id("same-durable-job");
